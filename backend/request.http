@@ -1,0 +1,36 @@
+### Signup Teacher
+POST http://localhost:5000/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Palwinder",
+  "email": "palwinder@example.com",
+  "password": "123456",
+  "role": "Teacher"
+}
+### Login Teacher
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "palwinder@example.com",
+  "password": "123456"
+}
+### Signup Student
+POST http://localhost:5000/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Anita",
+  "email": "anita@example.com",
+  "password": "123456",
+  "role": "Student"
+}
+### Login Student
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "anita@example.com",
+  "password": "123456"
+}
