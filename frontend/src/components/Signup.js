@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Signup() {
+function Signup({ setUser }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -14,7 +14,10 @@ function Signup() {
     });
     const data = await res.json();
     if (data.error) alert(data.error);
-    else alert("Signup successful!");
+    else {
+      alert("Signup successful!");
+      setUser(data); // auto-login
+    }
   };
 
   return (

@@ -2,11 +2,10 @@ const express = require('express');
 const db = require('../db');
 const router = express.Router();
 
-// Create a new course
+// Create course
 router.post('/', (req, res) => {
   const { teacherId, title, description } = req.body;
-  db.run(
-    `INSERT INTO courses (teacherId, title, description) VALUES (?, ?, ?)`,
+  db.run(`INSERT INTO courses (teacherId, title, description) VALUES (?, ?, ?)`,
     [teacherId, title, description],
     function(err) {
       if (err) return res.status(400).json({ error: err.message });
@@ -15,7 +14,7 @@ router.post('/', (req, res) => {
   );
 });
 
-// Get courses by teacher
+// Courses by teacher
 router.get('/teacher/:teacherId', (req, res) => {
   const { teacherId } = req.params;
   db.all(`SELECT * FROM courses WHERE teacherId = ?`, [teacherId], (err, rows) => {
@@ -24,7 +23,7 @@ router.get('/teacher/:teacherId', (req, res) => {
   });
 });
 
-// Get all courses (for students)
+// All courses
 router.get('/', (req, res) => {
   db.all(`SELECT * FROM courses`, [], (err, rows) => {
     if (err) return res.status(400).json({ error: err.message });
@@ -33,3 +32,4 @@ router.get('/', (req, res) => {
 });
 
 module.exports = router;
+

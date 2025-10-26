@@ -2,7 +2,6 @@ const sqlite3 = require('sqlite3').verbose();
 const db = new sqlite3.Database('./school.db');
 
 db.serialize(() => {
-  // Users table
   db.run(`CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT,
@@ -11,7 +10,6 @@ db.serialize(() => {
     role TEXT
   )`);
 
-  // Courses table
   db.run(`CREATE TABLE IF NOT EXISTS courses (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     teacherId INTEGER,
@@ -20,7 +18,6 @@ db.serialize(() => {
     FOREIGN KEY(teacherId) REFERENCES users(id)
   )`);
 
-  // Quizzes table
   db.run(`CREATE TABLE IF NOT EXISTS quizzes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     courseId INTEGER,
@@ -30,7 +27,6 @@ db.serialize(() => {
     FOREIGN KEY(courseId) REFERENCES courses(id)
   )`);
 
-  // Progress table
   db.run(`CREATE TABLE IF NOT EXISTS progress (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     studentId INTEGER,
@@ -43,3 +39,5 @@ db.serialize(() => {
 });
 
 module.exports = db;
+
+

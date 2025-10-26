@@ -1,72 +1,59 @@
 import { useState, useEffect } from "react";
-import QuizTake from "./QuizTake"; // Import the QuizTake component
+import QuizTake from "./QuizTake";
 
 function StudentDashboard({ user }) {
   const [courses, setCourses] = useState([]);
   const [selectedCourse, setSelectedCourse] = useState(null);
+  const [completed, setCompleted] = useState({}); // track completed
 
-  // Fetch all available courses from backend
   useEffect(() => {
     fetch("http://localhost:5000/courses")
       .then(res => res.json())
       .then(data => setCourses(data))
-      .catch(err => console.error("Error fetching courses:", err));
+      .catch(err => console.error(err));
   }, []);
 
-  // Mark course as completed (without quiz)
   const markCompleted = (courseId) => {
     fetch("http://localhost:5000/progress/complete", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        studentId: user.id,
-        courseId: courseId,
-        score: 0 // 0 if completed without quiz
-      })
+      body: JSON.stringify({ studentId: user.id, courseId, score: 0 })
     })
       .then(res => res.json())
-      .then(data => {
-        alert("Course marked as completed!");
-      })
-      .catch(err => console.error("Error marking completed:", err));
+      .then(() => setCompleted(prev => ({ ...prev, [courseId]: true })));
   };
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div>
       <h1>Student Dashboard</h1>
       <h2>Welcome, {user.name}</h2>
-
       <h3>Available Courses:</h3>
       <ul>
         {courses.map(course => (
-          <li key={course.id} style={{ marginBottom: "10px" }}>
+          <li key={course.id}>
             <strong>{course.title}</strong> — {course.description}
-            <div style={{ marginTop: "5px" }}>
-              <button onClick={() => setSelectedCourse(course.id)}>
+            <div>
+              <button onClick={() => setSelectedCourse(course.id)} disabled={completed[course.id]}>
                 Take Quiz
-              </button>{" "}
-              <button onClick={() => markCompleted(course.id)}>
+              </button>
+              <button onClick={() => markCompleted(course.id)} disabled={completed[course.id]}>
                 Mark Completed
               </button>
+              {completed[course.id] && <span> ✅ Completed</span>}
             </div>
           </li>
         ))}
       </ul>
 
-      {/* Show quiz if course is selected */}
       {selectedCourse && (
-        <div style={{ marginTop: "20px", borderTop: "1px solid #ccc", paddingTop: "15px" }}>
-          <QuizTake
-            courseId={selectedCourse}
-            studentId={user.id}
-            onComplete={() => setSelectedCourse(null)}
-          />
-        </div>
+        <QuizTake
+          courseId={selectedCourse}
+          studentId={user.id}
+          onComplete={() => { setSelectedCourse(null); setCompleted(prev => ({ ...prev, [selectedCourse]: true })); }}
+        />
       )}
     </div>
   );
 }
 
 export default StudentDashboard;
-
-

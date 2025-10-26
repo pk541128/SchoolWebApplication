@@ -17,11 +17,9 @@ function App() {
     );
   }
 
-  if (user.role === "Teacher") {
-    return <TeacherDashboard user={user} />;
-  } else if (user.role === "Student") {
-    return <StudentDashboard user={user} />;
-  }
+  return user.role === "Teacher"
+    ? <TeacherDashboard user={user} />
+    : <StudentDashboard user={user} />;
 }
 
 export default App;

@@ -3,13 +3,12 @@ const bcrypt = require('bcryptjs');
 const db = require('../db');
 const router = express.Router();
 
-// Signup route
+// Signup
 router.post('/signup', (req, res) => {
   const { name, email, password, role } = req.body;
   const passwordHash = bcrypt.hashSync(password, 8);
 
-  db.run(
-    `INSERT INTO users (name, email, passwordHash, role) VALUES (?, ?, ?, ?)`,
+  db.run(`INSERT INTO users (name, email, passwordHash, role) VALUES (?, ?, ?, ?)`,
     [name, email, passwordHash, role],
     function(err) {
       if(err) return res.status(400).json({ error: err.message });
@@ -18,7 +17,7 @@ router.post('/signup', (req, res) => {
   );
 });
 
-// Login route
+// Login
 router.post('/login', (req, res) => {
   const { email, password } = req.body;
   db.get(`SELECT * FROM users WHERE email = ?`, [email], (err, user) => {

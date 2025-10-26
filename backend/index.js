@@ -4,8 +4,8 @@ const bodyParser = require('body-parser');
 
 const authRoutes = require('./routes/auth');
 const courseRoutes = require('./routes/courses');
-const quizRoutes = require('./routes/quizzes'); // quiz routes
-const progressRoutes = require('./routes/progress'); //
+const quizRoutes = require('./routes/quizzes');
+const progressRoutes = require('./routes/progress');
 
 const app = express();
 app.use(cors());
@@ -14,8 +14,8 @@ app.use(bodyParser.json());
 // Routes
 app.use('/auth', authRoutes);
 app.use('/courses', courseRoutes);
-app.use('/quizzes', quizRoutes); // 
-app.use('/progress', progressRoutes); // 
+app.use('/quizzes', quizRoutes);
+app.use('/progress', progressRoutes);
 
 app.get('/', (req, res) => {
   res.send('Backend is working!');
