@@ -1,3 +1,4 @@
+### -------------------------
 ### Signup Teacher
 POST http://localhost:5000/auth/signup
 Content-Type: application/json
@@ -8,6 +9,7 @@ Content-Type: application/json
   "password": "123456",
   "role": "Teacher"
 }
+
 ### Login Teacher
 POST http://localhost:5000/auth/login
 Content-Type: application/json
@@ -16,6 +18,7 @@ Content-Type: application/json
   "email": "palwinder@example.com",
   "password": "123456"
 }
+
 ### Signup Student
 POST http://localhost:5000/auth/signup
 Content-Type: application/json
@@ -26,6 +29,7 @@ Content-Type: application/json
   "password": "123456",
   "role": "Student"
 }
+
 ### Login Student
 POST http://localhost:5000/auth/login
 Content-Type: application/json
@@ -34,3 +38,44 @@ Content-Type: application/json
   "email": "anita@example.com",
   "password": "123456"
 }
+
+### Create Course (Teacher ID = 1)
+POST http://localhost:5000/courses
+Content-Type: application/json
+
+{
+  "teacherId": 1,
+  "title": "Math",
+  "description": "Basic Math Course"
+}
+
+POST http://localhost:5000/courses
+Content-Type: application/json
+
+{
+  "teacherId": 1,
+  "title": "Science",
+  "description": "Basic Science Course"
+}
+
+### Get All Courses
+GET http://localhost:5000/courses
+
+### Get Courses by Teacher (Teacher ID = 1)
+GET http://localhost:5000/courses/teacher/1
+
+### Get Quizzes for Course 1
+GET http://localhost:5000/quizzes/course/1
+
+### Mark Course Completed (Student ID = 2, Course ID = 1)
+POST http://localhost:5000/progress/complete
+Content-Type: application/json
+
+{
+  "studentId": 2,
+  "courseId": 1,
+  "score": 3
+}
+
+### Get Progress for Student 2
+GET http://localhost:5000/progress/student/2
